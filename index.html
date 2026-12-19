@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="居屋選樓統計、申請組別叫籌範圍、屋苑戶型及數據來源。"
+    />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>居屋數據室｜選樓統計與叫籌分析</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="居屋數據室首頁">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy">
+          <strong data-i18n="brand">居屋數據室</strong>
+          <small id="brand-year">HOS 2025 DATA ROOM</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主選單">
+        <a href="#overview" data-i18n="navOverview">數據總覽</a>
+        <a href="#groups" data-i18n="navGroups">叫籌分析</a>
+        <a href="#estates" data-i18n="navEstates">屋苑資料</a>
+        <a href="#method" data-i18n="navMethod">方法與來源</a>
+      </nav>
+      <div class="header-controls">
+        <label class="scheme-select-label" for="scheme-select" data-i18n="schemeSelectLabel">計劃</label>
+        <select class="scheme-select" id="scheme-select" aria-label="選擇居屋計劃">
+          <option value="2025">居屋 2025</option>
+          <option value="2024">居屋 2024</option>
+        </select>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">香港居屋 · 2025 銷售計劃</span></p>
+          <h1 id="hero-title"><span data-i18n="heroTitle">從攪珠到揀樓</span><br /><em data-i18n="heroEmphasis">一次看清居屋 2025</em></h1>
+          <p class="hero-description" data-i18n="heroDescription">
+            以官方資料及選樓紀錄，整理申請組別、叫籌進度與五個新屋苑配額。每個數字都附上日期與口徑。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#groups"><span data-i18n="heroCta">查看叫籌分析</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#method"><span data-i18n="heroMethod">了解數據怎樣計</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-footnote">
+            <span class="live-dot"></span>
+            <span data-i18n="heroFootnote">官方最終銷售狀態 · 2026 年 12 月 18 日</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="居屋大廈插畫" role="img">
+          <div class="art-sun"></div>
+          <div class="art-label"><span data-i18n="artLabel">一個家的可能</span><b id="art-year">2025</b></div>
+          <div class="building building-back">
+            <div class="windows"></div>
+          </div>
+          <div class="building building-front">
+            <div class="windows"></div>
+          </div>
+          <div class="art-ground"></div>
+          <div class="art-stamp"><span data-i18n="artStamp">全部售罄</span><b>✓</b></div>
+        </div>
+      </section>
+
+      <section class="status-strip page-shell" aria-label="官方最新狀態">
+        <div class="status-icon" aria-hidden="true">✓</div>
+        <div>
+          <strong data-i18n="statusTitle">居屋2025全部單位已售出</strong>
+          <p data-i18n="statusDescription">房委會於 2026 年 12 月 18 日更新：本期推售的新居屋及重售單位已全數售出，相關買賣協議亦已簽訂。</p>
+        </div>
+        <a id="official-status-link" href="https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/flat-selection.html" target="_blank" rel="noreferrer" data-i18n="officialLink">房委會公告 ↗</a>
+      </section>
+
+      <section class="overview-section page-shell" id="overview">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span data-i18n="overviewEyebrow">一眼掌握</span><span class="eyebrow-line"></span></p>
+            <h2 data-i18n="overviewTitle">這一期的幾個關鍵數字</h2>
+          </div>
+          <p class="section-aside" data-i18n="overviewAside">新居屋選樓由 2026 年 10 月 21 日開始<br />銷售快照截至 2026 年 12 月 17 日</p>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card metric-primary">
+            <div class="metric-top"><span class="metric-index">01</span><span class="metric-tag" data-i18n="metricFlatsTag">新推單位</span></div>
+            <strong id="metric-flats-value">6,926</strong>
+            <p data-i18n="metricFlats">五個新屋苑單位</p>
+            <div class="metric-line"><span style="width: 100%"></span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-index">02</span><span class="metric-tag" data-i18n="metricApplicantsTag">攪珠申請</span></div>
+            <strong id="metric-applicants-value">104,400</strong>
+            <p data-i18n="metricApplicants">居屋2025申請宗數</p>
+            <div class="metric-note"><span class="note-arrow">↗</span><span data-i18n="metricApplicantsNote">約每 15 份申請競逐 1 個新單位</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-index">03</span><span class="metric-tag" data-i18n="metricRatioTag">配額比例</span></div>
+            <strong id="metric-ratio-value">50<span class="metric-slash">:</span>50</strong>
+            <p data-i18n="metricRatio">綠表與白表配額比例</p>
+            <div class="split-bar" id="metric-ratio-bar" aria-hidden="true"><span></span><span></span></div>
+            <div class="metric-note"><span class="note-arrow">↗</span><span id="metric-ratio-note">綠表與白表各佔一半</span></div>
+          </article>
+          <article class="metric-card metric-outcome">
+            <div class="metric-top"><span class="metric-index">04</span><span class="metric-tag" data-i18n="metricOutcomeTag">選樓進度</span></div>
+            <strong id="metric-outcome-value">6,905</strong>
+            <p data-i18n="metricOutcome">截至 12 月 17 日累計已選</p>
+            <div class="metric-note"><span class="note-check">✓</span><span data-i18n="metricOutcomeNote">6,882 宗已登記 · 23 宗待成交</span></div>
+          </article>
+        </div>
+        <div class="quota-ribbon">
+          <div class="ribbon-label"><span class="ribbon-icon" aria-hidden="true">⌂</span><span data-i18n="quotaLabel">預留新居屋配額</span></div>
+          <div class="ribbon-stat"><strong id="quota-priority-value">2,800</strong><span data-i18n="quotaPriority">長者／初生優先家庭</span></div>
+          <div class="ribbon-divider"></div>
+          <div class="ribbon-stat"><strong id="quota-singles-value">700</strong><span data-i18n="quotaSingles">一人申請者</span></div>
+          <span class="ribbon-footnote" data-i18n="quotaFootnote">其餘配額按銷售安排流轉</span>
+        </div>
+      </section>
+
+      <section class="groups-section" id="groups">
+        <div class="page-shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span data-i18n="groupsEyebrow">叫籌 × 揀樓場次</span><span class="eyebrow-line"></span></p>
+              <h2 data-i18n="groupsTitle">選擇場次，查看該段單位庫存</h2>
+            </div>
+            <span class="data-date"><span class="data-date-dot"></span><span data-i18n="snapshotDate">工作簿快照：2026.12.17</span></span>
+          </div>
+          <p class="section-intro" data-i18n="groupsIntro">
+            選擇「居屋2025大表」的選樓場次；下拉選單會列出該場次的叫籌範圍及五個屋苑的戶型庫存變化。
+          </p>
+          <div class="stock-explorer">
+            <div class="stock-controls">
+              <div class="stock-control">
+                <label for="session-select" data-i18n="sessionSelectLabel">場次</label>
+                <select id="session-select"></select>
+              </div>
+              <div class="calculator-result" id="calculator-result" aria-live="polite"></div>
+            </div>
+            <p class="stock-legend" data-i18n="stockLegend">每格顯示場次開始數量 → 該場次記錄結束數量。</p>
+            <div class="stock-table-wrap">
+              <table class="stock-table">
+                <thead><tr id="stock-headers"></tr></thead>
+                <tbody id="stock-rows"></tbody>
+              </table>
+            </div>
+            <p class="stock-disclaimer" data-i18n="stockDisclaimer">按場次彙總，不代表某一個叫籌順位的保證；個人選擇亦受組別配額與房委會安排影響。</p>
+          </div>
+          <div class="group-sales-section">
+            <div class="group-breakdown-heading">
+              <p class="eyebrow"><span data-i18n="groupSalesEyebrow">分組選樓紀錄</span><span class="eyebrow-line"></span></p>
+              <h3 data-i18n="groupSalesTitle">各類別選樓戶型數量</h3>
+            </div>
+            <p class="group-sales-intro" data-i18n="groupSalesIntro">合併優先家庭（GP + WP）、家庭隊列（GM + WM）及單人申請（CS + GS + WS）。同場跨類別時，合計以 * 標示。</p>
+            <div class="group-sales-panels" id="group-sales-panels"></div>
+          </div>
+          <div class="group-breakdown" id="group-breakdown">
+            <div class="group-breakdown-heading">
+              <p class="eyebrow"><span data-i18n="groupSummaryEyebrow">叫籌概覽</span><span class="eyebrow-line"></span></p>
+              <h3 data-i18n="groupSummaryTitle">各組別叫籌進度</h3>
+            </div>
+            <div class="group-table-wrap">
+              <table class="group-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="tableGroup">申請組別</th>
+                    <th scope="col" data-i18n="tableApplicants">申請人數</th>
+                    <th scope="col" data-i18n="tableCoverage">叫籌覆蓋</th>
+                    <th scope="col" data-i18n="tableStatus">工作簿狀態</th>
+                  </tr>
+                </thead>
+                <tbody id="group-rows"></tbody>
+              </table>
+              <p class="table-note" data-i18n="tableNote">* 家庭優先組別亦可能持有一般家庭隊列次序；表中組別人數不可直接相加。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="estates-section page-shell" id="estates">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span data-i18n="estatesEyebrow">單位組合 · 位置分佈</span><span class="eyebrow-line"></span></p>
+            <h2 data-i18n="estatesTitle">五個新屋苑，6,926 個單位</h2>
+          </div>
+          <a class="text-link" id="estates-link" href="https://www.housingauthority.gov.hk/hos/2025/" target="_blank" rel="noreferrer"><span data-i18n="estatesLink">房委會計劃專頁</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="estate-grid" id="estate-grid"></div>
+        <div class="flat-mix">
+          <div class="flat-mix-heading"><span data-i18n="mixTitle">新居屋戶型</span><span data-i18n="mixSubtitle">合計 6,926 個單位</span></div>
+          <div class="mix-content">
+            <div class="mix-bar" id="mix-bar" role="img" aria-label="新居屋戶型分佈"></div>
+            <div class="mix-legend" id="mix-legend"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section" aria-labelledby="process-title">
+        <div class="page-shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span data-i18n="processEyebrow">優先次序 · 怎樣輪到你</span><span class="eyebrow-line"></span></p>
+              <h2 id="process-title" data-i18n="processTitle">選樓次序不是單看一個籌號</h2>
+            </div>
+          </div>
+          <div class="process-grid">
+            <article class="process-step"><span>01</span><div class="step-symbol">⌂</div><h3 data-i18n="step1Title">受清拆影響家庭</h3><p data-i18n="step1Text">按房委會安排優先於一般申請者選樓。</p></article>
+            <article class="process-step"><span>02</span><div class="step-symbol">✳</div><h3 data-i18n="step2Title">家庭優先組別</h3><p data-i18n="step2Text">參加「家有長者」或「家有初生」計劃的家庭。</p></article>
+            <article class="process-step"><span>03</span><div class="step-symbol">↗</div><h3 data-i18n="step3Title">其他家庭申請者</h3><p data-i18n="step3Text">綠表及白表按各自的配額與組別次序邀請。</p></article>
+            <article class="process-step"><span>04</span><div class="step-symbol">◌</div><h3 data-i18n="step4Title">一人申請者</h3><p data-i18n="step4Text">按銷售安排及家庭組別配額使用情況接續邀請。</p></article>
+          </div>
+          <p class="process-footnote" data-i18n="processFootnote">組別順序概括自工作簿與房委會銷售安排；個別人士的最終次序，以房委會通知為準。</p>
+        </div>
+      </section>
+
+      <section class="method-section page-shell" id="method">
+        <div class="method-heading">
+          <div>
+            <p class="eyebrow"><span data-i18n="methodEyebrow">透明交代 · 口徑與限制</span><span class="eyebrow-line"></span></p>
+            <h2 data-i18n="methodTitle">數字有日期，估算有邊界</h2>
+          </div>
+          <p data-i18n="methodIntro">這是一份靜態資料整理，不連接房委會即時銷售系統。官方最新公告優先於較早的工作簿快照。</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card method-card-highlight">
+            <span class="method-number">01</span>
+            <h3 data-i18n="method1Title">邀請不等於買到</h3>
+            <p data-i18n="method1Text">「叫籌覆蓋」只衡量工作簿記錄中曾獲邀的隊列位置比例。是否能揀到合適單位，還受當日剩餘單位、到場、資格審查及個人選擇影響。</p>
+          </article>
+          <article class="method-card">
+            <span class="method-number">02</span>
+            <h3 data-i18n="method2Title">兩個日期，各自代表甚麼</h3>
+            <p data-i18n="method2Text">逐日叫籌及成交快照更新至 2026 年 12 月 17 日；房委會於 12 月 18 日公布全部單位售罄及已簽訂相關協議。後者是本頁的最終銷售狀態。</p>
+          </article>
+          <article class="method-card">
+            <span class="method-number">03</span>
+            <h3 data-i18n="method3Title">部分組別有重疊</h3>
+            <p data-i18n="method3Text">參加優先計劃的家庭可有額外優先次序，同時亦在一般家庭隊列內；工作簿的組別人數因此不可一概相加，也不能把隊列覆蓋視為獨立抽籤勝率。</p>
+          </article>
+        </div>
+        <div class="source-row">
+          <div class="source-title"><span class="source-mark">↗</span><div><strong data-i18n="sourcesTitle">資料來源</strong><small data-i18n="sourcesSubtitle">以官方公布為準</small></div></div>
+          <a class="source-link" id="source-status-link" href="https://hos.housingauthority.gov.hk/mini-site/hos2025/tc/flat-selection.html" target="_blank" rel="noreferrer"><span data-i18n="sourceStatus">房委會 · 選樓及最終銷售狀態</span><span>↗</span></a>
+          <a class="source-link" href="https://www.housingauthority.gov.hk/en/home-ownership/hos-flats/general-sales-information/index.html" target="_blank" rel="noreferrer"><span data-i18n="sourceAllocation">房委會 · 一般銷售資料及配額</span><span>↗</span></a>
+          <a class="source-link" id="source-ballot-link" href="https://www.info.gov.hk/gia/general/202607/10/P2026070900552.htm" target="_blank" rel="noreferrer"><span data-i18n="sourceBallot">政府新聞公報 · 攪珠結果及申請數</span><span>↗</span></a>
+          <p class="workbook-credit" data-i18n="workbookCredit">選樓及組別快照：Cyrus Cheung 提供的居屋2025統計工作簿（更新至 2026.12.17）。部分成交數據為推算或有時間差。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong data-i18n="brand">居屋數據室</strong><small id="footer-year">HOS 2025 DATA ROOM</small></span></a>
+      <p data-i18n="footerDisclaimer">獨立資訊整理，並非房委會官方網站。最終安排及數字請以房委會公布為準。</p>
+      <a href="#top" class="back-top" aria-label="返回頁首">↑</a>
+    </footer>
+  </body>
+</html>
