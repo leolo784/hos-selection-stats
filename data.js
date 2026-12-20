@@ -80,9 +80,9 @@ export const estates = [
 ];
 
 export const flatTypes = [
-  { key: "studio", count: 1531, color: "var(--coral)" },
-  { key: "oneRoom", count: 3671, color: "var(--sage)" },
   { key: "twoRoom", count: 1724, color: "var(--gold)" },
+  { key: "oneRoom", count: 3671, color: "var(--sage)" },
+  { key: "studio", count: 1531, color: "var(--coral)" },
 ];
 
 const queue = (code, from = null, to = null) => ({ code, from, to });
@@ -471,6 +471,11 @@ const content2024 = {
 
 const scheme2024 = {
   year: 2024,
+  priceRange: {
+    min: 1_430_000,
+    max: 4_670_000,
+    source: "https://www.info.gov.hk/gia/general/202408/27/P2024082700182.htm",
+  },
   sales: sales2024,
   groups: [],
   estates: estates2024,
@@ -558,6 +563,11 @@ export const schemes = {
   2024: scheme2024,
   2025: {
     year: 2025,
+    priceRange: {
+      min: 1_500_000,
+      max: 4_800_000,
+      source: "https://www.info.gov.hk/gia/general/202610/13/P2026101200540p.htm",
+    },
     sales,
     groups,
     estates,

@@ -2,6 +2,7 @@ import {
   invitationCoverage,
   schemes,
 } from "./data.js";
+import { calculateMortgageEstimate } from "./mortgage.js";
 
 const translations = {
   "zh-HK": {
@@ -94,6 +95,33 @@ const translations = {
     estatesLink: "房委會計劃專頁",
     mixTitle: "新居屋戶型",
     mixSubtitle: "合計 6,926 個單位",
+    mortgageEyebrow: "按揭估算 · 自訂利率情景",
+    mortgageTitle: "估算每月供款與利率上升情景",
+    mortgageIntro: "輸入樓價、首期、利率和還款期，查看基本供款及利率上升後的估算。樓價範圍按所選計劃的五個新屋苑新單位售價，不包括重售單位。",
+    mortgagePriceLabel: "樓價（港元）",
+    mortgageDownPaymentLabel: "首期（%）",
+    mortgageInterestLabel: "按揭年利率（%）",
+    mortgageTermLabel: "還款年期（年）",
+    mortgageRateIncreaseLabel: "測試利率增加（百分點）",
+    mortgageOtherDebtLabel: "其他每月債務供款（港元）",
+    mortgageIncomeLabel: "每月入息（選填，港元）",
+    mortgagePriceRange: "居屋 {year} 五個新屋苑新單位：約 {min} 至 {max}；不包括重售單位。",
+    mortgagePriceSource: "房委會售價資料 ↗",
+    mortgageCalculate: "計算供款",
+    mortgageLoanResult: "估算貸款額",
+    mortgagePaymentResult: "每月供款（輸入利率）",
+    mortgageStressResult: "每月供款（利率上升情景）",
+    mortgageIncomeResult: "按 50% 供款比率估算所需月入",
+    mortgageDsrResult: "利率上升情景下的供款比率",
+    mortgageDsrMissing: "輸入月入以估算比率",
+    mortgageDsrWithin: "在 50% 參考比率以內",
+    mortgageDsrOver: "高於 50% 參考比率",
+    mortgageValidationError: "請檢查輸入數值是否在允許範圍內。",
+    mortgageDisclaimer: "此工具只作參考，假設按月定額還款，不包括保險、手續費或其他置業開支；實際利率、可借成數、認可入息及批核條件由銀行決定。",
+    mortgageStressNote: "金管局已於 2024 年 2 月暫停以利率上升 200 基點計算的強制壓力測試要求。此處的利率上升情景只供自行比較，並非現行監管測試或銀行批核標準。",
+    mortgageCentaLink: "中原按揭 · 按揭計算機",
+    mortgageHangSengLink: "恒生銀行 · 按揭計算機",
+    mortgageHkmaLink: "金管局 · 按揭壓力測試安排",
     processEyebrow: "優先次序 · 怎樣輪到你",
     processTitle: "選樓次序不是單看一個籌號",
     step1Title: "受清拆影響家庭",
@@ -244,6 +272,33 @@ const translations = {
     estatesLink: "Housing Authority sale page",
     mixTitle: "New-flat mix",
     mixSubtitle: "6,926 flats total",
+    mortgageEyebrow: "Mortgage estimate · rate scenarios",
+    mortgageTitle: "Estimate repayments and a rate-rise scenario",
+    mortgageIntro: "Enter a flat price, down payment, interest rate and term to compare estimated repayments. The price range follows the five new developments in the selected sale and excludes resale flats.",
+    mortgagePriceLabel: "Flat price (HKD)",
+    mortgageDownPaymentLabel: "Down payment (%)",
+    mortgageInterestLabel: "Mortgage rate (% p.a.)",
+    mortgageTermLabel: "Repayment term (years)",
+    mortgageRateIncreaseLabel: "Rate increase scenario (percentage points)",
+    mortgageOtherDebtLabel: "Other monthly debt repayments (HKD)",
+    mortgageIncomeLabel: "Monthly income (optional, HKD)",
+    mortgagePriceRange: "HOS {year} new flats in five developments: {min} to {max}; resale flats excluded.",
+    mortgagePriceSource: "HA price information ↗",
+    mortgageCalculate: "Calculate repayment",
+    mortgageLoanResult: "Estimated loan amount",
+    mortgagePaymentResult: "Monthly repayment (entered rate)",
+    mortgageStressResult: "Monthly repayment (rate-rise scenario)",
+    mortgageIncomeResult: "Estimated income at a 50% repayment ratio",
+    mortgageDsrResult: "Repayment ratio under rate-rise scenario",
+    mortgageDsrMissing: "Enter monthly income to estimate the ratio",
+    mortgageDsrWithin: "Within the 50% reference ratio",
+    mortgageDsrOver: "Above the 50% reference ratio",
+    mortgageValidationError: "Check that each value is within its allowed range.",
+    mortgageDisclaimer: "For illustration only. Assumes fixed monthly repayments and excludes insurance, fees and other purchase costs. Banks determine actual rates, loan limits, recognized income and approval terms.",
+    mortgageStressNote: "In February 2024, the HKMA suspended the mandatory mortgage stress test based on a 200-basis-point rate rise. This rate-rise scenario is for comparison only, not a current regulatory test or bank approval standard.",
+    mortgageCentaLink: "Centaline Mortgage · Calculator",
+    mortgageHangSengLink: "Hang Seng Bank · Calculator",
+    mortgageHkmaLink: "HKMA · Mortgage stress-test arrangement",
     processEyebrow: "Priority · how the queue worked",
     processTitle: "Selection order is more than one ballot number",
     step1Title: "Families affected by clearance",
@@ -583,6 +638,79 @@ function renderFlatMix() {
     .join("");
 }
 
+function formatCurrency(amount) {
+  return new Intl.NumberFormat(language === "en" ? "en-HK" : "zh-HK", {
+    style: "currency",
+    currency: "HKD",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+function renderMortgageResults(copy = activeCopy()) {
+  const form = document.querySelector("#mortgage-form");
+  const result = document.querySelector("#mortgage-results");
+  const inputs = [...form.querySelectorAll("input")];
+  const invalidInput = inputs.find(
+    (input) =>
+      (input.required || input.value !== "") && !input.checkValidity(),
+  );
+  if (invalidInput) {
+    result.classList.add("is-invalid");
+    result.textContent = copy.mortgageValidationError;
+    return;
+  }
+
+  const incomeInput = form.elements.income;
+  const estimate = calculateMortgageEstimate({
+    purchasePrice: form.elements.price.valueAsNumber,
+    downPaymentPercent: form.elements.downPayment.valueAsNumber,
+    annualRatePercent: form.elements.interest.valueAsNumber,
+    termYears: form.elements.term.valueAsNumber,
+    rateIncreasePercent: form.elements.rateIncrease.valueAsNumber,
+    otherMonthlyDebt: form.elements.otherDebt.valueAsNumber,
+    monthlyIncome:
+      incomeInput.value === "" ? null : incomeInput.valueAsNumber,
+  });
+  const percentFormat = new Intl.NumberFormat(
+    language === "en" ? "en-HK" : "zh-HK",
+    { style: "percent", maximumFractionDigits: 1 },
+  );
+  const dsr = estimate.stressedDsr;
+  const dsrClass = dsr !== null && dsr > 0.5 ? " is-over-limit" : "";
+  const dsrValue =
+    dsr === null ? copy.mortgageDsrMissing : percentFormat.format(dsr);
+
+  result.classList.remove("is-invalid");
+  result.innerHTML = `
+    <div class="mortgage-result"><span>${copy.mortgageLoanResult}</span><strong>${formatCurrency(estimate.loanAmount)}</strong></div>
+    <div class="mortgage-result"><span>${copy.mortgagePaymentResult}</span><strong>${formatCurrency(estimate.monthlyPayment)}</strong></div>
+    <div class="mortgage-result"><span>${copy.mortgageStressResult}</span><strong>${formatCurrency(estimate.stressedMonthlyPayment)}</strong></div>
+    <div class="mortgage-result"><span>${copy.mortgageIncomeResult}</span><strong>${formatCurrency(estimate.requiredMonthlyIncome)}</strong></div>
+    <div class="mortgage-result${dsrClass}"><span>${copy.mortgageDsrResult}</span><strong>${dsrValue}</strong></div>`;
+}
+
+function renderMortgageCalculator() {
+  const scheme = activeScheme();
+  const copy = activeCopy();
+  const priceRange = scheme.priceRange;
+  const priceInput = document.querySelector("#mortgage-price");
+  priceInput.min = priceRange.min;
+  priceInput.max = priceRange.max;
+  if (priceInput.value !== "") {
+    const price = priceInput.valueAsNumber;
+    if (price < priceRange.min) priceInput.value = String(priceRange.min);
+    if (price > priceRange.max) priceInput.value = String(priceRange.max);
+  }
+  document.querySelector("#mortgage-price-range").textContent =
+    copy.mortgagePriceRange
+      .replace("{year}", String(scheme.year))
+      .replace("{min}", formatCurrency(priceRange.min))
+      .replace("{max}", formatCurrency(priceRange.max));
+  document.querySelector("#mortgage-price-source").href =
+    priceRange.source;
+  renderMortgageResults(copy);
+}
+
 function renderSchemeContent(resetSessionSelection = false) {
   const scheme = activeScheme();
   const content = scheme.content[language];
@@ -648,6 +776,7 @@ function renderSchemeContent(resetSessionSelection = false) {
   renderGroupSales();
   renderEstates();
   renderFlatMix();
+  renderMortgageCalculator();
 }
 
 function applyLanguage(nextLanguage) {
@@ -675,5 +804,12 @@ document.querySelector("#scheme-select").addEventListener("change", (event) => {
   renderSchemeContent(true);
 });
 document.querySelector("#session-select").addEventListener("change", renderSelectedSession);
+
+const mortgageForm = document.querySelector("#mortgage-form");
+mortgageForm.addEventListener("input", () => renderMortgageResults());
+mortgageForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderMortgageResults();
+});
 
 applyLanguage(language);

@@ -199,6 +199,62 @@
         </div>
       </section>
 
+      <section class="mortgage-section page-shell" id="mortgage" aria-labelledby="mortgage-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span data-i18n="mortgageEyebrow">按揭估算 · 自訂利率情景</span><span class="eyebrow-line"></span></p>
+            <h2 id="mortgage-title" data-i18n="mortgageTitle">估算每月供款與利率上升情景</h2>
+          </div>
+        </div>
+        <p class="section-intro" data-i18n="mortgageIntro">輸入樓價、首期、利率和還款期，查看基本供款及利率上升後的估算。樓價範圍按所選計劃的五個新屋苑新單位售價，不包括重售單位。</p>
+        <div class="mortgage-calculator">
+          <div class="mortgage-price-range">
+            <p id="mortgage-price-range"></p>
+            <a id="mortgage-price-source" href="https://www.info.gov.hk/gia/general/202610/13/P2026101200540p.htm" target="_blank" rel="noreferrer" data-i18n="mortgagePriceSource">房委會售價資料 ↗</a>
+          </div>
+          <form class="mortgage-form" id="mortgage-form" novalidate>
+            <div class="mortgage-fields">
+              <label class="mortgage-field" for="mortgage-price">
+                <span data-i18n="mortgagePriceLabel">樓價（港元）</span>
+                <input id="mortgage-price" name="price" type="number" min="1500000" max="4800000" step="10000" value="2800000" required inputmode="decimal" />
+              </label>
+              <label class="mortgage-field" for="mortgage-down-payment">
+                <span data-i18n="mortgageDownPaymentLabel">首期（%）</span>
+                <input id="mortgage-down-payment" name="downPayment" type="number" min="0" max="100" step="0.1" value="10" required inputmode="decimal" />
+              </label>
+              <label class="mortgage-field" for="mortgage-interest">
+                <span data-i18n="mortgageInterestLabel">按揭年利率（%）</span>
+                <input id="mortgage-interest" name="interest" type="number" min="0" max="20" step="0.01" value="3.5" required inputmode="decimal" />
+              </label>
+              <label class="mortgage-field" for="mortgage-term">
+                <span data-i18n="mortgageTermLabel">還款年期（年）</span>
+                <input id="mortgage-term" name="term" type="number" min="1" max="40" step="1" value="30" required inputmode="numeric" />
+              </label>
+              <label class="mortgage-field" for="mortgage-rate-increase">
+                <span data-i18n="mortgageRateIncreaseLabel">測試利率增加（百分點）</span>
+                <input id="mortgage-rate-increase" name="rateIncrease" type="number" min="0" max="20" step="0.25" value="2" required inputmode="decimal" />
+              </label>
+              <label class="mortgage-field" for="mortgage-other-debt">
+                <span data-i18n="mortgageOtherDebtLabel">其他每月債務供款（港元）</span>
+                <input id="mortgage-other-debt" name="otherDebt" type="number" min="0" step="100" value="0" required inputmode="decimal" />
+              </label>
+              <label class="mortgage-field" for="mortgage-income">
+                <span data-i18n="mortgageIncomeLabel">每月入息（選填，港元）</span>
+                <input id="mortgage-income" name="income" type="number" min="1" step="1" inputmode="decimal" />
+              </label>
+            </div>
+            <button class="button button-dark mortgage-submit" type="submit" data-i18n="mortgageCalculate">計算供款</button>
+          </form>
+          <div class="mortgage-results" id="mortgage-results" aria-live="polite"></div>
+          <p class="mortgage-disclaimer" data-i18n="mortgageDisclaimer">此工具只作參考，假設按月定額還款，不包括保險、手續費或其他置業開支；實際利率、可借成數、認可入息及批核條件由銀行決定。</p>
+          <p class="mortgage-stress-note"><span data-i18n="mortgageStressNote">金管局已於 2024 年 2 月暫停以利率上升 200 基點計算的強制壓力測試要求。此處的利率上升情景只供自行比較，並非現行監管測試或銀行批核標準。</span> <a href="https://www.hkma.gov.hk/eng/news-and-media/press-releases/2024/02/20240228-3/" target="_blank" rel="noreferrer" data-i18n="mortgageHkmaLink">金管局 · 按揭壓力測試安排</a></p>
+          <div class="mortgage-links">
+            <a href="https://www.centamortgage.com/tool/mortgage-calculator" target="_blank" rel="noreferrer" data-i18n="mortgageCentaLink">中原按揭 · 按揭計算機 ↗</a>
+            <a href="https://www.hangseng.com/zh-hk/personal/mortgages/mortgage-calculators/monthly-repayment-amount-calculator/" target="_blank" rel="noreferrer" data-i18n="mortgageHangSengLink">恒生銀行 · 按揭計算機 ↗</a>
+          </div>
+        </div>
+      </section>
+
       <section class="process-section" aria-labelledby="process-title">
         <div class="page-shell">
           <div class="section-heading">
