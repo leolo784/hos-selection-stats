@@ -286,14 +286,6 @@ h2 { margin: 0; font-size: clamp(29px, 3.2vw, 41px); font-weight: 700; letter-sp
 .source-link:hover { border-color: var(--green); color: var(--green-deep); }
 .source-link span:last-child { color: var(--coral); }
 .workbook-credit { grid-column: 2 / -1; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
-.donation-section { display: grid; grid-template-columns: 1fr 300px; align-items: center; gap: 48px; margin-bottom: 80px; padding: 34px 40px; border: 1px solid #d7ded3; border-radius: 5px; background: #e9eee6; }
-.donation-copy .eyebrow { margin-bottom: 13px; }
-.donation-copy h2 { max-width: 550px; margin: 0; font-size: clamp(25px, 3vw, 36px); line-height: 1.25; letter-spacing: -.03em; }
-.donation-copy > p:not(.eyebrow) { max-width: 520px; margin: 16px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.8; }
-.donation-recipient { display: inline-block; margin-top: 17px; color: var(--green-deep); font-size: 12px; font-weight: 700; }
-.donation-qr-card { display: grid; justify-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); }
-.donation-qr-card img { display: block; width: min(100%, 260px); height: auto; }
-.donation-qr-card span { color: var(--muted); font-size: 11px; font-weight: 700; text-align: center; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 89px; padding: 17px max(32px, calc((100vw - 1180px) / 2)); border-top: 1px solid var(--line); }
 .brand-footer .brand-mark { width: 26px; height: 26px; padding: 4px 5px; }
 .brand-footer .brand-copy strong { font-size: 13px; }
@@ -314,7 +306,6 @@ h2 { margin: 0; font-size: clamp(29px, 3.2vw, 41px); font-weight: 700; letter-sp
   .estate-grid { grid-template-columns: repeat(3, 1fr); }
   .source-row { grid-template-columns: repeat(2, 1fr); }
   .workbook-credit { grid-column: 1 / -1; }
-  .donation-section { grid-template-columns: 1fr 250px; gap: 25px; padding: 28px; }
   .mortgage-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
@@ -439,10 +430,6 @@ h2 { margin: 0; font-size: clamp(29px, 3.2vw, 41px); font-weight: 700; letter-sp
   .source-title { margin-bottom: 3px; }
   .source-link { min-height: 42px; font-size: 10px; }
   .workbook-credit { grid-column: 1; margin-top: 5px; font-size: 10px; }
-  .donation-section { grid-template-columns: 1fr; gap: 22px; margin-bottom: 60px; padding: 22px; }
-  .donation-copy h2 { font-size: 25px; }
-  .donation-copy > p:not(.eyebrow) { font-size: 12px; }
-  .donation-qr-card img { width: min(100%, 240px); }
   .site-footer { flex-wrap: wrap; gap: 12px; min-height: 80px; padding: 15px 18px; }
   .site-footer > p { order: 3; width: 100%; max-width: none; font-size: 10px; text-align: left; }
 }
